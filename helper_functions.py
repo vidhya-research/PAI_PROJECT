@@ -3,9 +3,6 @@ import time
 from datetime import datetime
 import matplotlib.pyplot as plt
 from PIL import Image
-from IPython.display import display, clear_output
-from matplotlib.offsetbox import AnnotationBbox, OffsetImage
-from collections import Counter
 import numpy as np
 import streamlit as st
 
