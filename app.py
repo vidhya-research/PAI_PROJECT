@@ -5,7 +5,6 @@
 
 import streamlit as st
 from helper_functions import *
-import matplotlib.pyplot
 
 if "clicked" not in st.session_state:
     st.session_state.clicked = False
