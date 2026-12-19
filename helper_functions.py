@@ -81,7 +81,8 @@ def histo(cum_time_lst):
   #st.write(no_of_bins)
   n = ax.hist(cum_time_lst, bins=range(0,no_of_bins+1), color="skyblue", edgecolor="black")[0].tolist()
   n = [int(i) for i in n]
-  #st.write(n)
+  st.write(n)
+  st.write(no_of_bins)
   pmf(n,no_of_bins)
 
 # Function to display the Probability Mass Function of the Poisson Random Variable
