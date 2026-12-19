@@ -82,15 +82,14 @@ def histo(cum_time_lst):
   n = ax.hist(cum_time_lst, bins=range(0,no_of_bins+1), color="skyblue", edgecolor="black")[0].tolist()
   n = [int(i) for i in n]
   #st.write(n)
-  pmf(n)
+  pmf(n,no_of_bins)
 
 # Function to display the Probability Mass Function of the Poisson Random Variable
-def pmf(n):
-  total = sum(n)
+def pmf(n,time_interval):
   counts_of_values = Counter(n)
   #st.write(type(n))
   x_values = list(range(min(n), max(n) + 1))
-  y_counts = [counts_of_values[x]/total for x in x_values]
+  y_counts = [counts_of_values[x]/time_interval for x in x_values]
 
   fig, ax = plt.subplots(figsize=(7,4))
   ax.bar(x_values, y_counts, width = 0.5, edgecolor="black")
