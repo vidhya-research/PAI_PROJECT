@@ -83,6 +83,8 @@ def histo(cum_time_lst,time_window):
   #st.write(no_of_bins)
   n = ax.hist(cum_time_lst, bins=range(0,no_of_bins+1), color="skyblue", edgecolor="black")[0].tolist()
   n = [int(i) for i in n]
+  ax.set_xlabel("No. of fishes generated in the 1 second time interval")
+  ax.set_ylabel("Time in seconds")
   st.container()
   st.pyplot(fig)
   pmf(n,no_of_bins)
@@ -97,7 +99,7 @@ def pmf(n,time_interval):
   fig, ax = plt.subplots(figsize=(7,4))
   ax.bar(x_values, y_counts, width = 0.5, edgecolor="black")
   ax.set_xticks(x_values)
-  ax.set_xlabel("No. of occurrences")
+  ax.set_xlabel("No. of fishes in 1 second")
   ax.set_ylabel("Probability")
   st.session_state.fig = fig
   #plt.show()
