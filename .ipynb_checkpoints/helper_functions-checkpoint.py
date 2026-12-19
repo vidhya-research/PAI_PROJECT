@@ -3,8 +3,6 @@ import time
 from datetime import datetime
 import matplotlib.pyplot as plt
 from PIL import Image
-from IPython.display import display, clear_output
-from matplotlib.offsetbox import AnnotationBbox, OffsetImage
 from collections import Counter
 import numpy as np
 import streamlit as st
@@ -77,28 +75,29 @@ def generate(lam, time_window):
 # Nemo Coral Reef Background downloaded from https://au.pinterest.com/pin/20547742046383726/
 
 # Function to generate the counts using histogram
-def histo(cum_time_lst):
+def histo(cum_time_lst,time_window):
   fig, ax = plt.subplots()
   no_of_bins = int(cum_time_lst[-1] + 1)
+  if no_of_bins > time_window:
+      no_of_bins = time_window
   #st.write(no_of_bins)
   n = ax.hist(cum_time_lst, bins=range(0,no_of_bins+1), color="skyblue", edgecolor="black")[0].tolist()
   n = [int(i) for i in n]
-  #st.write(n)
-  pmf(n)
+  pmf(n,no_of_bins)
 
 # Function to display the Probability Mass Function of the Poisson Random Variable
-def pmf(n):
-  total = sum(n)
+def pmf(n,time_interval):
   counts_of_values = Counter(n)
   #st.write(type(n))
   x_values = list(range(min(n), max(n) + 1))
-  y_counts = [counts_of_values[x]/total for x in x_values]
+  y_counts = [counts_of_values[x]/time_interval for x in x_values]
 
   fig, ax = plt.subplots(figsize=(7,4))
   ax.bar(x_values, y_counts, width = 0.5, edgecolor="black")
   ax.set_xticks(x_values)
-  ax.set_xlabel("Value")
-  ax.set_ylabel("Count")
+  ax.set_xticklabels([f"{i}-{i+1}" for i in range(len(x_values))])
+  ax.set_xlabel("No. of occurrences")
+  ax.set_ylabel("Probability")
   st.session_state.fig = fig
   #plt.show()
   placeholder.pyplot(st.session_state.fig) 

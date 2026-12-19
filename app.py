@@ -24,7 +24,7 @@ if st.session_state.clicked == False:
         submitted = st.form_submit_button("Submit",on_click=handle_submit)
 else:
     cum_time_lst = generate(int(st.session_state.st_lam), int(st.session_state.st_time_window))
-    histo(cum_time_lst)
+    histo(cum_time_lst, st.session_state.st_time_window)
     #print(cum_time_lst)
     placeholder = st.empty()
     placeholder.pyplot(st.session_state.fig)
