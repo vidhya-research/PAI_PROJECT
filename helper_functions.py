@@ -101,10 +101,12 @@ def pmf(n,time_interval):
   ax.set_xticks(x_values)
   ax.set_xlabel("No. of fishes in 1 second")
   ax.set_ylabel("Probability")
-  st.session_state.fig = fig
+  #st.session_state.fig = fig
   #plt.show()
-  placeholder.pyplot(st.session_state.fig) 
+  #placeholder.pyplot(st.session_state.fig) 
   #return st.session_state.fig 
+  st.container()
+  st.pyplot(fig)
 
 # function to Validate the "Generate the Poisson Fish"
 def validate(lam):
