@@ -95,8 +95,8 @@ def pmf(n):
   fig, ax = plt.subplots(figsize=(7,4))
   ax.bar(x_values, y_counts, width = 0.5, edgecolor="black")
   ax.set_xticks(x_values)
-  ax.set_xlabel("Value")
-  ax.set_ylabel("Count")
+  ax.set_xlabel("Lambda")
+  ax.set_ylabel("Probability")
   st.session_state.fig = fig
   #plt.show()
   placeholder.pyplot(st.session_state.fig) 
