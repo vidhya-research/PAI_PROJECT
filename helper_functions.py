@@ -95,7 +95,6 @@ def pmf(n,time_interval):
   fig, ax = plt.subplots(figsize=(7,4))
   ax.bar(x_values, y_counts, width = 0.5, edgecolor="black")
   ax.set_xticks(x_values)
-  ax.set_xticklabels([f"{i}-{i+1}" for i in range(len(x_values))])
   ax.set_xlabel("No. of occurrences")
   ax.set_ylabel("Probability")
   st.session_state.fig = fig
